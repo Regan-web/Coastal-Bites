@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coastal-Bites</title>
+</head>
+<body>
+    <nav>
+        <button class="orders">Orders</button>
+        <button class="logout">LogOut</button>
+
+    </nav>
+
+    <div class="sidebar-container">
+     <aside class="sidebar">
+        <div class="nav-title">
+            <image class="nav-title-logo"></image>
+            <h2 class="nav-title">Coastal-Bites</h2>
+ </div>
+      <nav class="sidebar-links">
+        <a href="#admin-dashboard" class="sidebar-link">  <span class="nav-icon"><img class="nav-logo" src="" alt="" class=""></span> Dashboard</a>
+        <a href="/orders/admin" class="sidebar-link"> <span class="nav-icon"><img class="nav-logo" src="" alt="" class=""></span>Orders</a>
+        <a href="/customers/admin" class="sidebar-link">  <span class="nav-icon"><img class="nav-logo" src="" alt="" class=""></span> Customers</a>
+        <a href="/settings/admin" class="sidebar-link">  <span class="nav-icon"><img class="nav-logo" src="" alt="" class=""></span> Settings</a>
+        <br>
+        <a href="/" class="sidebar-link">  <span class="nav-icon"><img class="nav-logo" src="" alt="" class=""></span> LogOut</a>
+
+      </nav>
+</aside>
+    </div>
+<h1>Welcome back, Regan</h1> 
+
+<div class="updates">
+    <div class="update-container">
+        <p class="updates-text">Total Orders</p>
+        <p class="update-number">24</p>
+    </div>
+
+   <div class="update-container">
+        <p class="updates-text">Total Sales</p>
+        <p class="update-number">Ksh 2400</p>
+    </div>
+
+    <div class="update-container">
+        <p class="updates-text">Pending Orders</p>
+        <p class="update-number">13</p>
+    </div>
+
+    <div class="update-container">
+        <p class="updates-text">Completed Orders</p>
+        <p class="update-number">21</p>
+    </div>
+</div>
+
+<section id="customer-orders">
+     <table>
+        <thead>
+            <tr>
+                <th>Order</th>
+                <th>Customer</th>
+                <th>Item</th>
+                <th>Date</th>
+                <th>Total</th>
+                <th>Channel</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>CB102</td>
+                <td>John</td>
+                <td>Beef Pilau</td>
+                <td>24 Nov 2026</td>
+                <td>KSh 750</td>
+                <td>Online</td>
+                <td>Pending</td>
+                <td>
+                    <button>Accept</button>
+                    <button>Reject</button>
+                    <button>Delete</button>
+
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+</body>
+</html>

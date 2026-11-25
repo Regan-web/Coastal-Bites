@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Coastal-Bites</title>
+</head>
+<body>
+    <header class="admin-orders-header">
+        <div class="header-text-container">
+        <h1> Orders</h1>
+        <p>All orders from customers,online and by USSD , select one to update it</p>
+        </div>
+
+        <button class="logout-button">LogOut</button>
+    </header>
+
+    <aside class="sidebar">
+        <h2> <svg aria-hidden="true"></svg> Coastal-Bites</h2>
+
+        <div class="sidebar-menu-container">
+            <a href="/admin/dashboard"><svg aria-hidden="true"></svg>Dashboard</a>
+            <a href="/admin/orders"><svg aria-hidden="true"></svg>Orders</a>
+            <a href="/admin/customers"><svg aria-hidden="true"></svg>Customers</a>
+            <a href="/admin/settings"><svg aria-hidden="true"></svg>Settings</a>
+            <a href="/login"><svg aria-hidden="true"></svg>LogOut</a>
+
+        </div>
+    </aside>
+    <div class="updates container">
+        <div class="update-card">
+            <p class="update"><svg aria-hidden="true"></svg>Orders</p>
+            <p class="update-number">24</p>
+     </div>
+
+     <div class="update-card">
+            <p class="update"><svg aria-hidden="true"></svg>Pending</p>
+            <p class="update-number">3</p>
+     </div>
+
+     <div class="update-card">
+            <p class="update"><svg aria-hidden="true"></svg>Preparing</p>
+            <p class="update-number">4</p>
+     </div>
+
+     <div class="update-card">
+            <p class="update"><svg aria-hidden="true"></svg>Completed</p>
+            <p class="update-number">17</p>
+     </div>
+    </div>
+
+    <sections class="orders">
+
+        <div class="orders-container">
+            <input type="search" placeholder="Search by customer or Order ID" name="search" class="orders-searchbar">
+            <table>
+        <thead>
+            <tr>
+                <th>Order</th>
+                <th>Meals</th>
+                <th>Customer</th>
+                <th>Total</th>
+                <th>Channel</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <tr>
+                <td>CB102</td>
+                <td>Grace Njeri</td>
+                <td>Beef Pilau</td>
+                <td>KSh 750</td>
+                <td>Online</td>
+                <td>12:35pm</td>
+                <td>Pending</td>
+                <td><button>Update</button></td>
+            </tr>
+        </tbody>
+    </table>
+        </div>
+
+        <aside class="order-details">
+            <p class="orders-details-title">Order Details</p>
+            <div class="order-details-card">
+             <h2 class="order-id">Order #CB102 <span class="order-update">pending</span> </h2>
+             <p class="order-details"><svg aria-hidden="true"></svg>Placed:Nov 2025 13:45pm</p>
+             <p class="order-details"><svg aria-hidden="true"></svg>Customer:James</p>
+             <p class="order-details"><svg aria-hidden="true"></svg>Phone:0712094865</p>
+             <p class="order-details"><svg aria-hidden="true"></svg>Channel:USSD</p>
+
+             <div class="meal-order-card">
+             <p class="meal-name"><svg aria-hidden="true"></svg>Meal Ordered</p>
+             <p class="order-details">Chicken Biryani <p class="meal-price">Ksh 350</p></p>
+             <p class="order-details">Beef Pilau <p class="meal-price">Ksh 250</p></p>
+             <h3 class="order-total">Total <h3 class="total-price">Ksh 350</h3></h3>
+             </div>
+            </div>
+            <div class="order-update-container">
+                <h3 class="update-text">Update Status</h3>
+                <button class="order-update-button">
+                    <svg aria-hidden="true"></svg>Pending <span class="update-status">Current</span>
+                </button>
+                <button class="order-update-button">
+                    <svg aria-hidden="true"></svg>Preparing <span class="update-status">Current</span>
+                </button>
+                <button class="order-update-button">
+                    <svg aria-hidden="true"></svg>Ready <span class="update-status">Current</span>
+                </button>
+                <span class="update-text"><svg aria-hidden="true"></svg>Customer will receive a SMS notification</span>
+
+                 <button class="order-update-button">Cancel Order</button>
+            </div>
+        </aside>
+    </sections>
+</body>
+</html>
