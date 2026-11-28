@@ -4,102 +4,118 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Coastal-Bites</title>
+      <link rel="stylesheet" href="/css/users-dashboard.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,80₀;1,9₀₀&display=swap" rel="stylesheet">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
 </head>
 <body>
     <nav>
         <div class="nav-title">
-            <image class="nav-title-logo"></image>
-            <h2 class="nav-title">Coastal-Bites</h2>
+           
+            <h2 class="nav-title">
+ <img aria-hidden="true" src="/images/logos/palmtree.svg" alt="" class="nav-logo"></img> 
+                Coastal-Bites</h2>
         </div>
         <div class="menu">
-            <img src="" alt="" class="menu-logo">
+            <img src="/images" alt="" class="menu-logo">
         </div>
 
 
-        <div class="header-actions-container">
-            <div class="cart-container">
-                <a href="/"><img src="" alt=""> </a>
-            </div>
+        <div class="header-actions">
+                <a href="/" class="cart-link"><img class="logo cart-logo" src="/images/logos/receipt.svg" alt=""></img> </a>
+            
 
-            <button class="header-logout-btn">Logout</button>
+            <button class="header-logout-btn">
+        Logout</button>
         </div>
     </nav>
 
 <section id="menu">
     <div class="welcome-container">
-        <p class="welcome-text">Karibu! Aisha</p>
+        <p class="welcome-text">Karibu,Aisha!</p>
+        <p class="welcome-text2">The best prepared just for you,Order your favorite dishes!</p>
     </div>
     <div class="menu-container">
+        <div class="orders-container">
         <div class="order-container">
-            <div class="order-img-container">
-            <image class="order-img"></image>
-            </div>
+            <image class="order-img" src="/images/beef-biryani.jpg"></image>
             <p class="order-name">Beef Biryani</p>
             <p class="order-price">Ksh 500</p>
             <button class="order-btn">Order</button>
         </div>
 
          <div class="order-container">
-            <div class="order-img-container">
-            <image class="order-img"></image>
-            </div>
+            <image class="order-img" src="/images/chicken-biryani.jpg"></image>
+            
             <p class="order-name">Chicken Biryani</p>
             <p class="order-price">Ksh 400</p>
             <button class="order-btn">Order</button>
         </div>
 
          <div class="order-container">
-            <div class="order-img-container">
-            <image class="order-img"></image>
-            </div>
+            
+            <image class="order-img" src="/images/chicken-pilau.jpg"></image>
+        
             <p class="order-name">Chicken Pilau</p>
             <p class="order-price">Ksh 500</p>
             <button class="order-btn">Order</button>
         </div>
 
          <div class="order-container">
-            <div class="order-img-container">
-            <image class="order-img"></image>
-            </div>
+            <image class="order-img" src="/images/beef-pilau.jpg"></image>
             <p class="order-name">Beef Pilau</p>
             <p class="order-price">Ksh 350</p>
             <button class="order-btn">Order</button>
         </div>
 
          <div class="order-container">
-            <div class="order-img-container">
-            <image class="order-img"></image>
-            </div>
+            <image class="order-img" src="/images/grilled-fish.jpg"></image>
             <p class="order-name">Grilled Fish</p>
             <p class="order-price">Ksh 600</p>
             <button class="order-btn">Order</button>
         </div>
 
+        
+           <div class="order-container">
+            <image src="/images/chips-masala.jpg" alt="Chips" class="order-img"></image>
+            <p class="order-name">Chips Masala</p>
+            <p class="order-price">Ksh 450</p>
+            <button class="order-btn">Order</button>
+        </div>
+        
 
+        </div>
+        
         <div class="special-order">
+            <h2 class="special-order-hero">Today's Special!</h2>
             <div class="special-order-container">
 
-            <div class="special-order-img-container">
-            <image class="special-order-img"></image>
-            </div>
+            <image class="special-order-img" src="/images/nyama-choma.jpg"></image>
 
             <div class="special-order-details">
-             <p class="special-order-txt">Today's Special</p>
-            <h2 class="special-order-name">Grilled Fish,fresh from the Coast</h2>
-            <p class="special-order-txt2">Served with salad and a squeeze of lemon</p>
+            <h3 class="special-order-name">Nyama,fresh from the grill</h3>
+            <p class="special-order-txt2">Served with ugali,salad and a squeeze of lemon</p>
+            <p class="special-order-price">Ksh 500</p>
+
             </div>
 
             <div class="special-order-actions">
-            <p class="special-order-price">Ksh 500</p>
             <button class="special-order-btn">Order</button>
             </div>
-            </div>
+            
+        </div>
         </div>
         </div>
     </div>
+
 </section>
 <section class="recent-orders">
-    <h2>Recent Orders</h2>
+    <h2 class="orders-table-title">Recent Orders</h2>
 
     <table>
         <thead>
@@ -121,8 +137,8 @@
                 <td>24 Nov 2026</td>
                 <td>KSh 750</td>
                 <td>Online</td>
-                <td>Pending</td>
-                <td><button>Reorder</button></td>
+                <td><button class="pending" >Pending</button> </td>
+                <td><button class="reorder-btn">Reorder</button></td>
             </tr>
         </tbody>
     </table>

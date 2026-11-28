@@ -4,6 +4,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Coastal-Bites</title>
+       <link rel="stylesheet" href="/css/login.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,80₀;1,9₀₀&display=swap" rel="stylesheet">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
 </head>
 <body>
      <nav>
@@ -13,21 +21,65 @@
     </nav>
     <div class="form-container">
         <h1 class="form-text">Sign-up here</h1>
-
         <form id="form">
             <input type="name" name="name" placeholder="name" required>
             <input type="email" name="email" placeholder="email" required>
+            <input type="tel" name="phone" placeholder="Phone number" required>
             <input type="password" name="password" placeholder="password" required>
             <input type="password" name="password2" placeholder="Confirm password" required>
-            <button class="form-btn">Sign-up</button>
+            <button type='submit' class="form-btn">Sign-up</button>
 
         </form>
-
         <div class="link-container">
             <p class="link-text">Already signed up</p>
-            <a href="/login" class="link-text">Login here</a>
+            <a href="/login" class="login-link link-text">Login here</a>
         </div>
     </div>
+    <script>
+
+
+        const messageElem = document.querySelector('.link-text');
+        const loginElem = document.querySelector('.login-link');
+
+        const form = document.getElementById('form');
+        form.addEventListener('submit', async (e) => {
+
+        e.preventDefault();//prevents the user from doing normal form submission
+        const formData = new FormData(form);
+
+        const name = formData.get('name');
+        const email= formData.get('email');
+        const phone=formData.get('phone')
+        const password= formData.get('password');
+        const password2 = formData.get('password2');
+
+
+        const response = await fetch('/coastal-bites/sign-up', {
+            method: 'POST',
+            headers: {
+                'Content-Type' : 'application/json'
+            },
+            body: JSON.stringify({
+                name,
+                email,
+                phone,
+                password,
+                password2
+            })});
+
+            const data = await response.json();
+
+            //display error message
+            messageElem.innerHTML = data.message;
+
+          if(data.success === true) {
+           loginElem.click();
+        }
+        });
+
     
+    
+
+    </script>
 </body>
 </html>

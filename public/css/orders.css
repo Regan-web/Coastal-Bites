@@ -1,0 +1,50 @@
+:root
+{
+    --primary-color: #4B2312;
+    --secondary-color:#8B4513;
+    --background-color:#F8F0E5;
+    --card-background-color: #FFFDF9;
+    --card-border-color: #EADCCB;
+    --card-shadow-color:rgba(62, 39, 25, 0.12);
+
+}
+*{
+    margin:0;
+    padding:0;
+}
+
+html, body {
+    overflow-x: hidden;
+}
+
+body{
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    
+    
+
+}
+
+button{
+    font-family: 'Poppins', sans-serif;
+  
+}
+
+header{
+    margin: 20px 20px;
+}
+
+h1,h2,h3{
+    font-family: 'Playfair Display', serif;
+    font-weight:bold;
+    color: var(--primary-color);
+}
+
+nav{
+    display:flex;
+    flex-direction: row;
+    justify-content:space-between;
+    align-items:center; 
+    width: 97%;
+    margin: 0 auto;
+}

@@ -4,62 +4,99 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Coastal-Bites</title>
+       <link rel="stylesheet" href="/css/admin-dashboard.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,80₀;1,9₀₀&display=swap" rel="stylesheet">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
 </head>
 <body>
-    <nav>
-        <button class="orders">Orders</button>
-        <button class="logout">LogOut</button>
+
+    
+   
+
+    <nav class="nav-1">
+        <div class="nav-title">
+           
+            <h2 class="nav-title">
+ <img aria-hidden="true" src="/images/logos/palmtree.svg" alt="" class="nav-logo"></img> 
+                Coastal-Bites</h2>
+        </div>
+         <div class="header-actions">
+                <a href="/admin/orders" class="cart-link"><img class="logo cart-logo" src="/images/logos/receipt.svg" alt=""></img> </a>
+            
+
+            <button class="header-logout-btn">
+        Logout</button>
+        </div>
 
     </nav>
 
-    <div class="sidebar-container">
+    <section id="home" class="updates-container">
+
+        <div class="sidebar-container">
      <aside class="sidebar">
-        <div class="nav-title">
-            <image class="nav-title-logo"></image>
-            <h2 class="nav-title">Coastal-Bites</h2>
- </div>
+      
       <nav class="sidebar-links">
-        <a href="#admin-dashboard" class="sidebar-link">  <span class="nav-icon"><img class="nav-logo" src="" alt="" class=""></span> Dashboard</a>
-        <a href="/orders/admin" class="sidebar-link"> <span class="nav-icon"><img class="nav-logo" src="" alt="" class=""></span>Orders</a>
-        <a href="/customers/admin" class="sidebar-link">  <span class="nav-icon"><img class="nav-logo" src="" alt="" class=""></span> Customers</a>
-        <a href="/settings/admin" class="sidebar-link">  <span class="nav-icon"><img class="nav-logo" src="" alt="" class=""></span> Settings</a>
-        <br>
-        <a href="/" class="sidebar-link">  <span class="nav-icon"><img class="nav-logo" src="" alt="" class=""></span> LogOut</a>
+
+        
+        <a href="#admin-dashboard" class="sidebar-link">  <img class="nav-logo" src="/images/logos/houses.svg" alt="">  Dashboard</a>
+
+        <a href="/orders/admin" class="sidebar-link"> <img class="nav-logo" src="/images/logos/receipt.svg" alt="" class="">Orders</a>
+
+        <a href="/customers/admin" class="sidebar-link"><img class="nav-logo" src="/images/logos/people.svg" alt="" class="">Customers</a>
+
+        <a href="/settings/admin" class="sidebar-link"><img class="nav-logo" src="/images/logos/gear.svg" alt="" class="">Settings</a>
+        
+        <a href="/" class="sidebar-link"><img class="nav-logo" src="/images/logos/arrow-left-circle.svg" alt="" class=""> LogOut</a>
 
       </nav>
 </aside>
     </div>
+
+    <div class="updates-container2">
 <h1>Welcome back, Regan</h1> 
+    
 
 <div class="updates">
     <div class="update-container">
-        <p class="updates-text">Total Orders</p>
+        <p class="updates-text">
+            <img class="logo update-logo" src="/images/logos/fork-knife 2.svg" alt=""></img> 
+            Total Orders</p>
         <p class="update-number">24</p>
     </div>
 
    <div class="update-container">
-        <p class="updates-text">Total Sales</p>
+        <p class="updates-text">
+            <img class="logo update-logo" src="/images/logos/bar-chart.svg" alt=""></img> 
+            Total Sales</p>
         <p class="update-number">Ksh 2400</p>
     </div>
 
     <div class="update-container">
-        <p class="updates-text">Pending Orders</p>
-        <p class="update-number">13</p>
+        <p class="updates-text">
+            <img class="logo update-logo" src="/images/logos/clock.svg" alt=""></img> 
+            Pending Orders</p>
+        <p class="update-number" id="pending-orders"></p>
     </div>
 
     <div class="update-container">
-        <p class="updates-text">Completed Orders</p>
-        <p class="update-number">21</p>
+        <p class="updates-text">
+            <img class="logo update-logo" src="/images/logos/check-circle.svg" alt=""></img> 
+            Completed Orders</p>
+        <p class="update-number" id="received-orders"  ></p>
     </div>
 </div>
 
-<section id="customer-orders">
-     <table>
+<table>
         <thead>
             <tr>
                 <th>Order</th>
                 <th>Customer</th>
-                <th>Item</th>
                 <th>Date</th>
                 <th>Total</th>
                 <th>Channel</th>
@@ -68,24 +105,12 @@
             </tr>
         </thead>
 
-        <tbody>
-            <tr>
-                <td>CB102</td>
-                <td>John</td>
-                <td>Beef Pilau</td>
-                <td>24 Nov 2026</td>
-                <td>KSh 750</td>
-                <td>Online</td>
-                <td>Pending</td>
-                <td>
-                    <button>Accept</button>
-                    <button>Reject</button>
-                    <button>Delete</button>
-
-                </td>
-            </tr>
-        </tbody>
-    </table>
+       <tbody id="order-list" ></table>
+    </div>
 </section>
+    
+
+<script src="/admin-orders.js"></script>
+
 </body>
 </html>

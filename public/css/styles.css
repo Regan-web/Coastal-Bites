@@ -1,0 +1,313 @@
+:root
+{
+    --primary-color: #4B2312;
+    --secondary-color:#8B4513;
+    --background-color:#F8F0E5;
+    --card-background-color: #FFFDF9;
+    --card-border-color: #EADCCB;
+    --card-shadow-color:rgba(62, 39, 25, 0.12);
+
+}
+*{
+    margin:0;
+    padding:0;
+}
+
+html, body {
+    overflow-x: hidden;
+}
+
+body{
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    
+    
+
+}
+
+button{
+    font-family: 'Poppins', sans-serif;
+  
+}
+
+header{
+    margin: 20px 20px;
+}
+
+h1,h2,h3{
+    font-family: 'Playfair Display', serif;
+    font-weight:bold;
+    color: var(--primary-color);
+}
+
+.logo{
+    width:24px;
+    height:24px;
+}
+
+nav{
+    display:flex;
+    flex-direction: row;
+    justify-content:space-between;
+    align-items:center;
+}
+
+
+.nav-logo{
+ color: var(--primary-color);
+}
+
+a{
+    text-decoration: none;
+}
+
+.nav-card2{
+    display: flex;
+    justify-content:space-between;
+    gap: 40px;
+}
+
+.navlink{
+    color: black;
+}
+
+.navlink:hover {
+    cursor:pointer;
+    border-bottom: 3px solid var(--secondary-color);
+    color: var(--secondary-color);
+    font-weight: bold;
+
+    
+}
+
+.nav-card3{
+    background-color: var(--secondary-color);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    width:150px;
+    height:50px;
+    border-radius:25px;
+    margin-top:10px;
+}
+
+.nav-btn-logo{
+    width:20px;
+    height:20px;
+    
+}
+
+.nav-order-link{
+    color: var(--card-background-color);
+    
+}
+
+.nav-card3:hover{
+    cursor:pointer;
+    font-size: 14px;
+}
+#home{
+    background-image: url('/images/hero-image.jpg');
+    background-size: 100% 100%;
+    background-position: center;
+    background-repeat: no-repeat;
+    width: 98%;
+    height: 500px;
+    margin: 0 auto;
+    border-radius:13px;
+    box-shadow: 0 4px 12px var(--card-shadow-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 20px;
+    
+}
+
+.home-text{
+    font-size: 40px;
+    margin-left: 10px;
+}
+
+
+.hero-text{
+    margin-left:10px;
+}
+
+
+.order-btn-cont{
+    display: flex;
+    flex-direction: row;
+    gap: 10px;
+    margin-left: 10px;
+}
+.hero-btn{
+    width: 165px;
+    height: 55px;
+    border-radius: 25px; 
+    border: none;
+    font-family: 'Poppins', sans-serif;
+    
+
+}
+
+.hero-btn1{
+    font-weight:bold;
+    background-color: var(--secondary-color);
+    color: var(--card-background-color);
+}
+
+.hero-btn2{
+    background-color: var(--card-background-color);
+    color: var(--primary-color);
+    font-weight: medium;
+    border: 2px solid var(--primary-color);
+}
+
+.hero-btn1:hover{
+    cursor: pointer;
+    background-color: var(--card-background-color);
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+}
+.hero-btn2:hover{
+    cursor: pointer;
+    background-color: var(--secondary-color);
+    color: var(--card-background-color);
+    
+
+}
+
+#menu{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 10px;
+}
+
+.menu-title{
+    font-size: 30px;
+    font-weight: bold;
+    font-family: 'Poppins', serif;
+ }
+
+.menu-container{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 50px;
+}
+
+.order-container{
+    background-color: var(--card-background-color);
+    width: 300px;
+    height: 300px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border-radius: 20px;
+    box-shadow: 0 4px 12px var(--card-shadow-color);
+}
+
+
+
+.order-img{
+    width:100%;
+    height: 60%;
+    object-fit: cover;
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+.order-name , .order-price{
+    font-size: 20px;
+    color: var(--primary-color);
+    margin-bottom: -10px;
+    color: black;
+
+}
+
+.order-btn{
+    width: 180px;
+    height: 50px;
+    border-radius: 25px;
+    font-weight: bold;
+    background-color: var(--secondary-color);
+    color: var(--card-background-color);
+    border: none;
+    margin-top: 10px;
+}
+
+#about{
+    width: 97%;
+    height: 350px;
+    border-radius: 13px;
+    box-shadow: 0 4px 12px var(--card-shadow-color);
+    margin: 40px auto;
+    background-color: var(--card-background-color);
+}
+
+.about-container{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-title{
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--secondary-color);
+    margin-top: 20px;
+    margin-bottom: 5px;
+
+}
+
+.about{
+    margin:0 25px;
+    line-height: 1.8;
+    font-size: 18px;
+}
+
+#contacts{
+    width: 97%;
+    height: 180px;
+    border-radius: 13px;
+    box-shadow: 0 4px 12px var(--card-shadow-color);
+    margin: 40px auto;
+    background-color: var(--card-background-color);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.contacts-container{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-evenly;
+    gap: 25px;
+}
+
+.section-title{
+    font-size: 30px;
+    font-weight: bold;
+    color: var(--secondary-color);
+    margin-top: 20px;
+    margin-bottom: 5px;
+}
+
+.contact-logo-container{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.contact-logo-container:hover{
+    cursor: pointer;
+}
+
+.contact-logo{
+    width: 30px;
+    height: 30px;
+}

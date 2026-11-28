@@ -4,6 +4,15 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Coastal-Bites</title>
+      <link rel="stylesheet" href="/css/login.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,80₀;1,9₀₀&display=swap" rel="stylesheet">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
 </head>
 <body>
     <nav>
@@ -14,16 +23,63 @@
     <div class="form-container">
         <h1 class="form-text">Welcome</h1>
 
-        <form id="form">
+        <form id="form" class="login-form">
             <input type="email" name="email" required id="email" placeholder="email">
             <input type="password" name="password" required id="password" placeholder="password">
             <button class="form-btn" type="submit">Login</button>
         </form>
 
         <div class="link-container">
-            <p class="link-text">Don't have an account</p>
-            <a href="/register" class="link">Create one here</a>
+            <p class="link-text" id="messages">Don't have an account</p>
+            <a href="/sign-up" class="link">Create one here</a>
         </div>
     </div>
+<script src="https://cdn.jsdelivr.net/npm/jwt-decode@4.0.0/build/cjs/index.min.js"></script>
+
+    <script>
+    const formElem = document.querySelector('.login-form');
+    const messages= document.getElementById('messages');
+    
+    
+    formElem.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const formData = new FormData(formElem);
+    const email = formData.get('email');
+    const password = formData.get('password');
+
+
+    const response = await fetch('/coastal-bites/login' , {
+        method: 'POST',
+        headers: {
+        'Content-Type' : 'application/json'
+         
+        },
+        body:JSON.stringify({
+            email,
+            password
+        })});
+
+        const data = await response.json();
+
+       //to display errors
+        messages.innerHTML = data.message;
+
+        //when the login/authentication was successful , we receive the accessToken from the backend
+        const accessToken = data.accessToken;
+
+
+        const decodedToken = jwtDecode(data.accessToken);
+
+if (data.success === true && decodedToken.role === 'customer') {
+    window.location.href = '/users/dashboard';
+
+} else if (data.success === true && decodedToken.role === 'admin') {
+    window.location.href = '/admin/dashboard';
+}
+
+
+    });
+</script>
 </body>
 </html>

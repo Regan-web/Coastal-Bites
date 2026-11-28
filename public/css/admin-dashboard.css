@@ -1,0 +1,512 @@
+:root
+{
+    --primary-color: #4B2312;
+    --secondary-color:#8B4513;
+    --background-color:#F8F0E5;
+    --card-background-color: #FFFDF9;
+    --card-border-color: #EADCCB;
+    --card-shadow-color:rgba(62, 39, 25, 0.12);
+
+}
+*{
+    margin:0;
+    padding:0;
+}
+
+html, body {
+    overflow-x: hidden;
+}
+
+body{
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--background-color);
+    
+    
+
+}
+
+button{
+    font-family: 'Poppins', sans-serif;
+  
+}
+
+header{
+    margin: 20px 20px;
+}
+
+h1,h2,h3{
+    font-family: 'Playfair Display', serif;
+    font-weight:bold;
+    color: var(--primary-color);
+}
+
+
+.nav-1{
+    display:flex;
+    flex-direction: row;
+    justify-content:space-between;
+    align-items:center; 
+    width: 97%;
+    margin: 0 auto;
+}
+
+
+.nav-logo{
+    width:24px;
+    height:24px;
+}
+.logo{
+    width:24px;
+    height:24px;
+}
+
+.nav-title{
+    margin-top: 10px;
+}
+
+.header-actions{
+    display:flex;
+    flex-direction: row;
+    gap: 10px;
+    align-items: center;
+    margin-top: 20px;
+}
+
+.header-logout-btn{
+    width: 150px;
+    height: 48px;
+    border-radius: 25px; 
+    font-size: 16px;
+    border: none;
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--secondary-color);
+    color: var(--card-background-color);
+    border: none;
+}
+
+.cart-link{
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--secondary-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.cart-logo{
+    width: 20px;
+    height: 20px;
+}
+
+
+.updates-container{
+    display: flex;
+    width: 98%;
+    height: 700px;
+    margin: 10px auto;
+
+}
+.sidebar-container{
+    width: 20%;
+    height: 60%;
+    background-color: var(--secondary-color);
+    display: flex;
+    flex-direction: column;
+    margin-right: 10px;
+    margin-top: 80px;
+    
+
+}
+
+a{
+    text-decoration: none;
+    font-size: 18px;
+    color: var(--card-background-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+
+}
+
+a:hover{
+    border-bottom: 1px solid var(--card-background-color);
+}
+.sidebar{
+    display: flex;
+    justify-content: center;
+    height: 100%;
+    width: 100%;
+}
+.sidebar-links{
+    display: flex;
+    flex-direction: column;
+    align-items:flex-start;
+    justify-content: space-evenly;
+     gap: 10px;
+    column-gap: 10px;
+    height: 100%;
+}
+
+.updates-container2{
+    width: 70%;
+    height: 100%;
+    margin: 10px auto;
+    display: flex;
+    flex-direction: column;
+    column-gap: 10px;
+}
+
+.updates{
+    
+    display: flex;
+    justify-content: flex-start;
+    gap: 60px;
+    margin-top: 20px;
+
+
+}
+
+.update-container{
+    width: 200px;
+    height: 100px;
+    border-radius: 20px;
+    background-color: var(--card-background-color);
+    border: 1px solid var(--card-border-color);
+    box-shadow: 0 4px 12px var(--card-shadow-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.update-logo{
+    width: 30px;
+    height: 30px;
+}
+
+.updates-text{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3px;
+    margin-bottom: 10px;
+}
+
+table{
+    width:100%;
+    height: 600px;
+    margin-top: 30px;
+    background-color: var(--card-background-color);
+    border-radius: 10px;
+    border: 1px solid var(--card-border-color);
+    box-shadow:0 4px 12px var(--card-shadow-color) ;
+    table-layout: fixed;
+    border-collapse: collapse;
+    font-size: 14px;
+
+}
+
+.orders-table-title{
+     font-weight: border;
+    text-align: center;
+    font-family: 'Poppins', serif;
+    margin-bottom: 10px;
+    color: var(--secondary-color);
+    font-size: 26px;
+}
+th, td {
+    text-align: left;
+    padding: 12px;
+}
+
+.pending{
+    width: 100px;
+    height: 30px;
+    border-radius: 15px; 
+    font-size: 12px;
+    border: none;
+    background-color: red;
+    color: var(--card-background-color);
+    margin: 0 auto;
+}
+
+.update{
+     width: 100px;
+    height: 30px;
+    border-radius: 15px;
+    font-size: 12px;
+    border: none;
+    background-color: var(--secondary-color) ;
+    color: var(--card-background-color);
+    
+}
+
+/* ---------- section: two cards per row ---------- */
+#orders{
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 30px;
+    align-items: start;
+    max-width: 94%;
+    margin: 10px auto;
+    margin-top: -50px;
+}
+
+/* ---------- icons (all the empty <svg> tags) ---------- */
+#orders svg{
+    flex: none;
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ---------- the card ---------- */
+.order-details{
+    background-color: var(--card-background-color);
+    border: 1px solid var(--card-border-color);
+    border-radius: 14px;
+    box-shadow: 0 3px 10px var(--card-shadow-color);
+    overflow: hidden;
+    color: var(--primary-color);
+}
+
+/* header: back arrow + "Order Details" */
+.orders-details-header{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--card-border-color);
+}
+
+.back-btn{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    cursor: pointer;
+}
+.back-btn svg{
+    width: 20px;
+    height: 20px;
+}
+
+.orders-details-title{
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* left side + right side */
+.order-details-body{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 200px;
+}
+
+/* ---------- left: order information ---------- */
+.order-details-card{
+    padding: 14px 16px;
+    border-right: 1px solid var(--card-border-color);
+}
+
+.order-id{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+/* status pill next to the order number */
+.order-update{
+    padding: 2px 10px;
+    border-radius: 999px;
+    font-family: 'Poppins', sans-serif;
+    font-size: 11.5px;
+    font-weight: 600;
+    background-color: #FBE3B5;     /* default = pending */
+    color: #7A4A00;
+}
+.order-update.is-pending{   background-color: #FBE3B5; color: #7A4A00; }
+.order-update.is-preparing{ background-color: #D9E7FA; color: #1F4E8C; }
+.order-update.is-ready{     background-color: #DCEBC4; color: #3D5F14; }
+
+/* Placed / Customer / Phone / Channel lines */
+.order-info{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    font-size: 12.5px;
+}
+.order-info svg{
+    color: var(--secondary-color);
+}
+
+/* meals */
+.meal-order-card{
+    margin-top: 14px;
+}
+
+.meal-name{
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    font-size: 14px;
+    font-weight: 600;
+}
+.meal-name svg{
+    color: var(--secondary-color);
+}
+
+.meal-row{
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    column-gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--card-border-color);
+    font-size: 12.5px;
+}
+.meal-qty{
+    color: rgba(75, 35, 18, 0.7);
+}
+.meal-price{
+    min-width: 58px;
+    text-align: right;
+}
+
+.order-total{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 10px;
+}
+.order-total h3{
+    font-size: 15px;
+}
+
+/* ---------- right: update status ---------- */
+.order-update-container{
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 14px;
+    background-color: var(--background-color);
+}
+
+.update-text{
+    font-size: 15px;
+    margin-bottom: 2px;
+}
+
+.order-update-button{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    height: 40px;
+    padding: 0 12px;
+    border: none;
+    border-radius: 10px;
+    color: #FFFFFF;
+    font-size: 13.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: filter 0.2s;
+}
+.order-update-button:hover{
+    filter: brightness(1.08);
+}
+.order-update-button svg{
+    width: 18px;
+    height: 18px;
+}
+
+.pending{
+    background-color: orangered;
+}
+
+.preparing{
+    background-color: var(--secondary-color);
+}
+
+.ready{
+    background-color: #2E7D32;
+}
+
+/* the "Current" tag, only on the active button */
+.order-update-button.is-current{
+    box-shadow: 0 0 0 3px #F6D9A5;
+}
+.update-status{
+    margin-left: auto;
+    padding: 2px 8px;
+    border-radius: 8px;
+    background-color: rgba(255, 255, 255, 0.25);
+    font-size: 10px;
+    font-weight: 500;
+}
+
+/* SMS note */
+.sms-note{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px;
+    background-color: var(--card-background-color);
+    border: 1px solid var(--card-border-color);
+    border-radius: 10px;
+    font-size: 11.5px;
+}
+.sms-note svg{
+    width: 18px;
+    height: 18px;
+    color: #B86200;
+}
+
+/* cancel */
+.cancel-order-button{
+    height: 38px;
+    margin-top: 4px;
+    border: none;
+    border-radius: 10px;
+    background-color: red;
+    color: var(--card-background-color);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+}
+.cancel-order-button:hover{
+    background-color: transparent;
+    color: red;
+}
+
+/* ---------- smaller screens ---------- */
+@media (max-width: 1100px){
+    #orders{
+        grid-template-columns: 1fr;       /* one card per row */
+    }
+}
+
+@media (max-width: 520px){
+    .order-details-body{
+        grid-template-columns: 1fr;       /* stack left and right */
+    }
+    .order-details-card{
+        border-right: none;
+        border-bottom: 1px solid var(--card-border-color);
+    }
+}
