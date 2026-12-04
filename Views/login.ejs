@@ -38,32 +38,33 @@
 
     <script>
     const formElem = document.querySelector('.login-form');
-    const messages= document.getElementById('messages');
+    const errorMessages= document.getElementById('messages');
     
     
     formElem.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    const formData = new FormData(formElem);
-    const email = formData.get('email');
-    const password = formData.get('password');
+   //extracting the email and password from the form
+     const formData = new FormData(formElem);
 
+     const email = formData.get('email');
+     const password = formData.get('password');
 
-    const response = await fetch('/coastal-bites/login' , {
+     //posting the form data to the backend 
+     const response = await fetch('/coastal-bites/login', {
         method: 'POST',
         headers: {
-        'Content-Type' : 'application/json'
-         
+            'Content-Type': 'application/json'
         },
-        body:JSON.stringify({
+        body: JSON.stringify({
             email,
             password
-        })});
+        })
+     });
 
-        const data = await response.json();
+     const data = await response.json();
 
-       //to display errors
-        messages.innerHTML = data.message;
+     errorMessages.innerHTML = data.messages;
 
         //when the login/authentication was successful , we receive the accessToken from the backend
         const accessToken = data.accessToken;
@@ -73,9 +74,12 @@
 
 if (data.success === true && decodedToken.role === 'customer') {
     window.location.href = '/users/dashboard';
+    errorMessages.innerHTML = `Don't have an account`
 
 } else if (data.success === true && decodedToken.role === 'admin') {
     window.location.href = '/admin/dashboard';
+    errorMessages.innerHTML = `Don't have an account`
+
 }
 
 

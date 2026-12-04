@@ -4,7 +4,7 @@ const dotenv = require('dotenv').config();
 const generateToken = ({id,role}) => {
     const user= {id,role} ;
 
-    const accessToken = jwt.sign(user, process.env.ACCESS_TOKEN_SECRET, {expiresIn : '20s'});
+    const accessToken = jwt.sign(user, process.env.ACCESS_TOKEN_SECRET, {expiresIn : '600s'});
     const refreshToken = jwt.sign(user,process.env.REFRESH_TOKEN_SECRET,{expiresIn: '7days'});
     //node -e "console.log(require('crypto').randomBytes(64).toString('hex'))" to generate the access token secret keys
 

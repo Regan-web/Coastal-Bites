@@ -8,78 +8,72 @@ const generateToken = require('../jwt');
 //route to login a user 
 router.post('/', async(req,res) => {
 
-    try{
+ try{
+  //extract the email and password
+ const {email , password} = req.body;
 
-  const {email,password} = req.body;
+//check whether the email is valid]
+const emailRegex =/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-  const validEmail = email.trim().toLowerCase();
-
-//pattern a valid email should have
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-//checking whtether the email is valid
-  if(!emailRegex.test(validEmail)){
-    return res.status(401).send({
-        success:false,
-        message:'Invalid email or password'
-    });
-  }
-
-
-  const result = await pool.query('SELECT * FROM users WHERE email=$1', [validEmail]);
-
-  //to check whether the email(user) exists in the database
-  if(result.rows.length === 0) {
-    return res.status(401).json({
-        success:false,
-        message:'Invalid email or password'
-    })};
-
-
-//if email already exists , form validatin passed
-const hashedPassword = result.rows[0].password;
-const isMatch = await bcrypt.compare(password,hashedPassword);
-
-//checking if the password is correct 
-if(!isMatch){
-  return res.status(401).json({
+if(!emailRegex.test(email)){
+  console.log(`Emai ${email} is not valid`);
+  return res.status(403).json({
     success:false,
-    message:'Invalid email or password'
+    message: 'Invalid email or password'
   });
 }
 
-//create a jwt
-const id = result.rows[0].id;
-const role = result.rows[0].role;
+//CHECKING WHETHER THE USER IS SIGNED UP
+const user = await pool.query('SELECT * FROM users WHERE email =$1', [email]);
 
-const user = {
-  id,
-  role
+if(user.rowCount === 0) {
+  console.log(`This email ${email} is not signed up`);
+  return res.status(403).json({
+    success:false,
+    message: 'Invalid email or password'
+  });
 }
 
-const token = generateToken(user);
-const {accessToken,refreshToken} = token;
 
+//comparing the passwrd using bcrypt to check whether it's correct
+const isMatch = await bcrypt.compare(password , user.rows[0].password);
 
+if(!isMatch){
+  console.log(`The password by user ${email} is incorrect`);
+  return res.status(403).json({
+    success: false,
+    message: 'Invalid email or password'
+  });
+}
 
-//sending the refreshToken to the browser
-res.cookie('refreshToken',refreshToken,{
-  httpOnly:true,
-  sameSite:'lax', // 'strict' in deployment
-  secure:false, //true in deployment 
-  maxAge:7 * 24 * 60 * 60 * 1000,
-  path: '/'
+//password is correct and the user has logged in
+//so we create the jwts
+const validUser = {
+  id: user.rows[0].id,
+  role: user.rows[0].role
+}
+const tokens = generateToken(validUser);
+
+//extracting the access and refresh tokens
+const accessToken = tokens.accessToken;
+const refreshToken = tokens.refreshToken;
+
+//sending the refresh token to the browser through a cookie
+res.cookie('refreshToken' , refreshToken,{
+        httpOnly:true,
+        sameSite:'lax', // 'strict' in local development
+        secure:false, //true in deployment 
+        path: '/',
+        maxAge: 7 * 24 * 60 * 60 * 1000
 });
 
+//sending the access token to the front-end
 
-
-//sending the accessToken to the frontend
-res.status(200).json({
-  success:true,
+return res.status(200).json({
+  success: true,
+  message: 'login successful',
   accessToken
-});
-
-
+})
 } catch (error) {
     console.log(error.message);
     return res.status(400).json({
