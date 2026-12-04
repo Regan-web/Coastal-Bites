@@ -7,10 +7,7 @@
        <link rel="stylesheet" href="/css/login.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,80₀;1,9₀₀&display=swap" rel="stylesheet">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -21,65 +18,69 @@
     </nav>
     <div class="form-container">
         <h1 class="form-text">Sign-up here</h1>
-        <form id="form">
-            <input type="name" name="name" placeholder="name" required>
-            <input type="email" name="email" placeholder="email" required>
-            <input type="tel" name="phone" placeholder="Phone number" required>
-            <input type="password" name="password" placeholder="password" required>
-            <input type="password" name="password2" placeholder="Confirm password" required>
+        <form id="form" class="signup-form">
+            <input type="text" name="name" placeholder="name" required autocomplete="name">
+            <input type="email" name="email" placeholder="email" required autocomplete="email">
+            <input type="tel" name="phone" placeholder="Phone number" required autocomplete="tel">
+            <input type="password" name="password" placeholder="password" required autocomplete="new-password">
+            <input type="password" name="password2" placeholder="Confirm password" required autocomplete="current-password">
             <button type='submit' class="form-btn">Sign-up</button>
 
         </form>
         <div class="link-container">
-            <p class="link-text">Already signed up</p>
+            <p class="link-text" id="error-message">Already signed up</p>
             <a href="/login" class="login-link link-text">Login here</a>
         </div>
     </div>
     <script>
 
+const form = document.querySelector('.signup-form');
+const errorMessage = document.getElementById('error-message');
 
-        const messageElem = document.querySelector('.link-text');
-        const loginElem = document.querySelector('.login-link');
+form.addEventListener('submit', async (e) => {
 
-        const form = document.getElementById('form');
-        form.addEventListener('submit', async (e) => {
+    //preventing the browser from submitting the form element from submitting the form data in the taditional way 
+    e.preventDefault();
 
-        e.preventDefault();//prevents the user from doing normal form submission
-        const formData = new FormData(form);
+    //extracting form data from the form element
+    const formData = new FormData(form);
 
-        const name = formData.get('name');
-        const email= formData.get('email');
-        const phone=formData.get('phone')
-        const password= formData.get('password');
-        const password2 = formData.get('password2');
+    const name = formData.get('name');
+    const email = formData.get('email');
+    const phoneNumber = formData.get('phone');
+    const password = formData.get('password');
+    const password2 = formData.get('password2');
 
+    //sending a post request to the backend to handle the signing up 
+    const response = await fetch('/coastal-bites/sign-up', {
+        method : 'POST',
+        headers: {
+            'Content-Type': 'application/json'
+            
+        },
+        //converting the js code into JSON to send to the backend 
+        body:JSON.stringify({
+            name,
+            email,
+            phoneNumber,
+            password,
+            password2
+        }) 
+    });
 
-        const response = await fetch('/coastal-bites/sign-up', {
-            method: 'POST',
-            headers: {
-                'Content-Type' : 'application/json'
-            },
-            body: JSON.stringify({
-                name,
-                email,
-                phone,
-                password,
-                password2
-            })});
+    //receiving the response from the backend whether the signing up was successful or not 
+    const data = await response.json();
 
-            const data = await response.json();
+    //checking if the response was not successul , we display the error meesages
+    if(!data.success) {
+        errorMessage.innerHTML = data.message;
+        return;
+    }
 
-            //display error message
-            messageElem.innerHTML = data.message;
+        window.location.href = '/login';
 
-          if(data.success === true) {
-           loginElem.click();
-        }
-        });
-
-    
-    
-
+});
+     
     </script>
 </body>
 </html>
