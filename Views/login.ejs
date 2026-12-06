@@ -64,23 +64,19 @@
 
      const data = await response.json();
 
-     errorMessages.innerHTML = data.messages;
 
         //when the login/authentication was successful , we receive the accessToken from the backend
-        const accessToken = data.accessToken;
 
 
-        const decodedToken = jwtDecode(data.accessToken);
 
-if (data.success === true && decodedToken.role === 'customer') {
-    window.location.href = '/users/dashboard';
-    errorMessages.innerHTML = `Don't have an account`
+if (data.success === true) {
+    window.location.href =data.redirect;
 
-} else if (data.success === true && decodedToken.role === 'admin') {
-    window.location.href = '/admin/dashboard';
-    errorMessages.innerHTML = `Don't have an account`
+} else  {
+     errorMessages.innerHTML = data.messages;
 
 }
+    errorMessages.innerHTML = `Don't have an account`
 
 
     });

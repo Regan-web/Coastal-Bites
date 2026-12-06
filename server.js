@@ -5,11 +5,11 @@ const cookieParser = require('cookie-parser');
 app.use(express.json());
 app.use(express.urlencoded({extended: false}));
 app.set("view engine" , "ejs");
+app.use(cookieParser());
 app.use(express.static('public'));
 const pool= require('./database/db.js');
 const signUpRouter = require('./routes/sign-up.js');
 const authRouter = require('./routes/auth.js');
-const refreshAccessToken = require('./routes/refresh-access-Token');
 const verifyToken = require('./middleware/verifyToken.js');
 const refreshToken = require('./routes/refreshToken.js');
 const orderRouter = require('./routes/ussd.js')
@@ -45,26 +45,41 @@ app.get('/login', (req,res) => {
 });
 
 
-app.get('/users/dashboard', (req,res) => {
+app.get('/users/dashboard',verifyToken, (req,res) => {
+    if(req.user.role !== 'customer') {
+        return res.status(403).send('Access denied');
+     
+    }
     res.render('user-dashboard');
 });
 
-app.use('/coastal-bites/refreshAccessToken',refreshAccessToken);//to create a new access token after the user logs in
 
+app.get('/users/orders',verifyToken, (req,res) => {
 
-app.get('/users/orders', (req,res) => {
+    if(req.user.role !== 'customer') {
+        return res.status(403).send('Access denied');
+       
+    }
     res.render('orders');
 });
 
-app.get('/admin/dashboard', (req,res) => {
+app.get('/admin/dashboard',verifyToken,(req,res) => {
+
+    if(req.user.role !== 'admin'){
+        return res.status(403).send('Access denied');
+      
+    }
     res.render('admin-dashboard');
 });
 
-app.get('/admin/orders', (req,res) => {
+app.get('/admin/orders',verifyToken, (req,res) => {
+    if(req.user.role !== 'admin'){
+        return res.status(403).send('Access denied');
+    }
     res.render('admin-orders');
 });
 
-app.get('/customer/orders' , async (req,res) => {
+app.get('/customer/orders' ,verifyToken, async (req,res) => {
  try{
      const result = await pool.query('SELECT * FROM orders');
      return res.status(200).json(result.rows);

@@ -58,7 +58,26 @@ const tokens = generateToken(validUser);
 const accessToken = tokens.accessToken;
 const refreshToken = tokens.refreshToken;
 
-//sending the refresh token to the browser through a cookie
+//creating the redirect variable to store the route each user will sent to according to the role they have in the 
+let redirect;
+
+if(validUser.role ==='customer'){
+  redirect ='/users/dashboard';
+} else if(validUser.role ==='admin'){
+  redirect ='/admin/dashboard';
+}
+
+
+//sending the refresh token and access token to the browser through a cookie
+
+res.cookie('accessToken' , accessToken,{
+        httpOnly:true,
+        sameSite:'lax', // 'strict' in local development
+        secure:false, //true in deployment 
+        path: '/',
+        maxAge: 15 * 60 * 1000
+});
+
 res.cookie('refreshToken' , refreshToken,{
         httpOnly:true,
         sameSite:'lax', // 'strict' in local development
@@ -70,9 +89,10 @@ res.cookie('refreshToken' , refreshToken,{
 //sending the access token to the front-end
 
 return res.status(200).json({
+  redirect,
   success: true,
   message: 'login successful',
-  accessToken
+
 })
 } catch (error) {
     console.log(error.message);
