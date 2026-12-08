@@ -11,9 +11,9 @@ const pool= require('./database/db.js');
 const signUpRouter = require('./routes/sign-up.js');
 const authRouter = require('./routes/auth.js');
 const verifyToken = require('./middleware/verifyToken.js');
-const refreshToken = require('./routes/refreshToken.js');
+const refreshToken = require('./routes/refreshTokenFe.js');
 const orderRouter = require('./routes/ussd.js')
-
+const logOutRouter = require('./routes/logout.js');
 
 
 
@@ -38,6 +38,8 @@ app.get('/sign-up', (req,res) => {
 app.use('/coastal-bites/sign-up',signUpRouter);
 app.use('/coastal-bites/login',authRouter);
 app.use('/ussd' , orderRouter);
+app.use('/refreshToken' , refreshToken);
+app.use('/logout', logOutRouter);
 
 
 app.get('/login', (req,res) => {
@@ -88,6 +90,8 @@ app.get('/customer/orders' ,verifyToken, async (req,res) => {
      console.log(error,error.message);
  }
 });
+
+
 
 app.listen(process.env.PORT, (req,res) => {
     console.log(`Server is live on port ${process.env.PORT}`);
