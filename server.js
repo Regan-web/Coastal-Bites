@@ -21,6 +21,7 @@ app.get('/',async (req,res) => {
     try{
   const response = await pool.query('SELECT * FROM orders');
   console.log('connection successful');
+  console.log(response.rows);
    res.render('home');
 
     }catch(error) {
