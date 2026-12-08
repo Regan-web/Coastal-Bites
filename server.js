@@ -11,7 +11,7 @@ const pool= require('./database/db.js');
 const signUpRouter = require('./routes/sign-up.js');
 const authRouter = require('./routes/auth.js');
 const verifyToken = require('./middleware/verifyToken.js');
-const refreshToken = require('./routes/refreshTokenFe.js');
+const refreshToken = require('./routes/refreshToken.js');
 const orderRouter = require('./routes/ussd.js')
 const logOutRouter = require('./routes/logout.js');
 
